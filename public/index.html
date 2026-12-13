@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume builder demo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <!-- Load the Auth0 browser SDK before the app sets up login and resume views. -->
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.18/auth0-spa-js.production.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <!-- The app shows account controls and the editor based on the current session. -->
+    <header class="panel account">
+      <h1>Resume builder</h1>
+      <p><button id="browse-resumes" class="text-button" type="button">Browse resumes</button></p>
+      <div class="account-actions" id="sign-in" hidden>
+        <button id="login" type="button">Log in</button>
+      </div>
+      <div class="account-actions" id="sign-out" hidden>
+        <span id="account-name"></span>
+        <button id="my-resume" class="secondary" type="button">My resume</button>
+        <button id="logout" class="secondary" type="button">Log out</button>
+      </div>
+      <p id="auth-status" role="status"></p>
+      <template id="auth-setup-notice">
+        Auth0 isn’t configured yet. Register an Auth0 API with the identifier <code>/api/resume-items</code>
+        and set <code>AUTH0_DOMAIN</code> and <code>AUTH0_CLIENT_ID</code>.
+        Follow the <a href="https://github.com/ixd-system-design/MyResume/blob/master/README.md#configure-auth0">Auth0 setup steps in the README</a> to enable login.
+      </template>
+    </header>
+    <section class="panel" id="editor" aria-label="Resume editor" hidden>
+      <form id="profile-form" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Public profile</h2>
+        <fieldset id="profile-fields" disabled>
+          <div class="field">
+            <label for="display-name">Public display name</label>
+            <input id="display-name" type="text" maxlength="80" aria-describedby="display-name-help">
+            <small id="display-name-help">Name as it appears on your public resume.</small>
+          </div>
+          <button id="save-display-name" class="secondary" type="submit">Save display name</button>
+        </fieldset>
+        <p id="profile-status" role="status"></p>
+      </form>
+      <h2 id="form-heading">Add an experience</h2>
+      <p>Saved experiences are public. Use fictional details in this demo.</p>
+      <form id="resume-form" novalidate>
+        <div class="field">
+          <label for="job-title">Job title</label>
+          <input id="job-title" name="job_title" type="text" required maxlength="100" aria-describedby="job-title-error">
+          <span class="error" id="job-title-error"></span>
+        </div>
+        <div class="field">
+          <label for="employer">Employer</label>
+          <input id="employer" name="employer" type="text" required maxlength="100" aria-describedby="employer-error">
+          <span class="error" id="employer-error"></span>
+        </div>
+        <div class="years">
+          <div class="field">
+            <label for="start-year">Start year</label>
+            <input id="start-year" name="start_year" type="number" required min="1900" max="2100" step="1" placeholder="2020" aria-describedby="start-year-error">
+            <span class="error" id="start-year-error"></span>
+          </div>
+          <div class="field">
+            <label for="end-year">End year <span class="optional">(optional)</span></label>
+            <input id="end-year" name="end_year" type="number" min="1900" max="2100" step="1" placeholder="Present" aria-describedby="end-year-error">
+            <span class="error" id="end-year-error"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="accomplishment">Accomplishment</label>
+          <textarea id="accomplishment" name="accomplishment" rows="4" required maxlength="1000" aria-describedby="accomplishment-error"></textarea>
+          <span class="error" id="accomplishment-error"></span>
+        </div>
+        <div class="field">
+          <label for="url">URL <span class="optional">(optional)</span></label>
+          <input id="url" name="url" type="url" aria-describedby="url-error">
+          <span class="error" id="url-error"></span>
+        </div>
+        <div class="field">
+          <label for="image-file">Image <span class="optional">(optional)</span></label>
+          <input id="image-file" type="file" accept="image/*" aria-describedby="image-status">
+          <input id="image" name="image" type="hidden">
+          <div class="image-controls">
+            <canvas id="image-canvas" class="image-preview" width="640" height="640" role="img" aria-label="Cropped image preview" hidden></canvas>
+            <img id="saved-image" class="image-preview" width="640" height="640" alt="Current experience image" hidden>
+            <button id="remove-image" class="secondary" type="button" hidden>Remove image</button>
+          </div>
+          <p id="image-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit">Save</button>
+          <button id="cancel-edit" class="secondary" type="button" hidden>Cancel edit</button>
+        </div>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="resume" id="resume-panel" aria-labelledby="resume-heading" hidden>
+      <header class="resume-header">
+        <h2 id="resume-heading" tabindex="-1">Resume</h2>
+      </header>
+      <div id="resume-status" role="status" aria-live="polite">Loading experiences…</div>
+      <div id="resume-items"></div>
+      <footer class="resume-footer">This is an educational demo in the context of <a href="https://github.com/ixd-system-design/">IXD System Design</a> at Sheridan College.</footer>
+    </section>
+    <section class="panel directory" aria-labelledby="directory-heading">
+      <h2 id="directory-heading" tabindex="-1">Browse resumes</h2>
+      <ul id="directory-list"></ul>
+      <p id="directory-status" role="status">Loading resumes…</p>
+    </section>
+  </main>
+  <template id="resume-item-template">
+    <article class="experience">
+      <div class="experience-media" hidden>
+        <img class="experience-image" width="96" height="96" alt="" hidden>
+        <p class="image-unavailable" hidden>Image unavailable.</p>
+      </div>
+      <div class="experience-details">
+        <div class="experience-heading"><h3 class="job-title"></h3><p class="dates"></p></div>
+        <p class="employer"></p>
+        <p class="accomplishment"></p>
+        <p class="item-url" hidden><a></a></p>
+        <div class="item-actions">
+          <button class="edit-item secondary" type="button">Edit</button>
+          <button class="delete-item secondary" type="button">Delete</button>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
