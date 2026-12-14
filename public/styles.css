@@ -19,7 +19,7 @@ button { background: #176050; color: white; border: 0; border-radius: 5px; paddi
 button:disabled { opacity: .65; cursor: wait; }
 .form-actions, .item-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 /* Keep the account controls usable on both narrow and wide screens. */
-.account-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.account-actions {  gap: .75rem; }
 #account-name { overflow-wrap: anywhere; }
 #auth-status, #directory-status { margin: .75rem 0 0; }
 #auth-status:empty, #directory-status:empty, #directory-list:empty { display: none; }
@@ -54,11 +54,35 @@ button.text-button { background: none; color: #176050; padding: 0; text-align: l
 #image-status { margin: .5rem 0; }
 .resume-footer { color: #52636e; font-size: .875rem; margin-top: 2rem; }
 @media (min-width: 1024px) {
-  .layout { max-width: 1280px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .account, .directory, #editor[hidden] + .resume { grid-column: 1 / -1; }
+  .layout { max-width: 90vw; grid-template-columns: 6; align-items: start; }
+  .directory, #editor[hidden] + .resume { -ms-grid-column-span: 3;}
+  .account{
+    grid-column-start: 1;
+    grid-column-end: 6;
+  }
+  .account-actions{
+    display: grid;
+    grid-template-columns: 6;
+  }
+  .p1{
+    align-items:end;
+    grid-column-start: 5;
+    grid-column-end: 6;
+  }
+  .p2{
+    grid-column-start: 1;
+    grid-column-end: 5;
+  }
 }
 @media (max-width: 450px) {
   .years { grid-template-columns: 1fr; gap: 0; }
   .experience-media { flex-basis: 64px; }
   .experience-image, .image-preview { width: 64px; height: 64px; }
+}
+/* i used secret when removing something broke the website but I didnt want it there lol, is it the most elegant solution? no absolutely not but hey! it works!*/
+.secret{
+  padding: 0;
+  margin: 0;
+  max-height: 0;
+  max-width: 0;
 }

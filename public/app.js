@@ -28,10 +28,13 @@ const myResume = document.querySelector('#my-resume');
 const directoryHeading = document.querySelector('#directory-heading');
 const directoryList = document.querySelector('#directory-list');
 const directoryStatus = document.querySelector('#directory-status');
+const buttonitems = document.querySelector('#buttonitems');
+const bttemplate = document.querySelector('#button-template')
 let editingId = null;
 let busy = false;
 let currentView = null;
 let getAccessToken;
+const getItemsButtons = document.querySelectorAll('.get-item');
 
 // Attach an Auth0 access token to requests that require sign-in.
 async function authorizedFetch(url, options = {}) {
@@ -65,9 +68,8 @@ function clearForm() {
   submitButton.textContent = 'Save';
   cancelEditButton.hidden = true;
   for (const field of fields) {
-    field.setCustomValidity('');
-    field.removeAttribute('aria-invalid');
-    document.getElementById(`${field.id}-error`).textContent = '';
+     field.addEventListener('input', () => validateField(field));
+  field.addEventListener('blur', () => validateField(field));
   }
 }
 
@@ -177,9 +179,7 @@ function validateField(field) {
     field.setCustomValidity(field.validity.valueMissing || field.value.trim() ? '' : 'Enter a value that is not just whitespace.');
   }
   const valid = field.checkValidity();
-  document.getElementById(`${field.id}-error`).textContent = valid ? '' : field.validationMessage;
-  if (valid) field.removeAttribute('aria-invalid');
-  else field.setAttribute('aria-invalid', 'true');
+  
   return valid;
 }
 
@@ -187,6 +187,16 @@ for (const field of fields) {
   field.addEventListener('input', () => validateField(field));
   field.addEventListener('blur', () => validateField(field));
 }
+
+//this is where all the confusing stuff starts, try ti keave stuff above this alone
+
+
+
+
+
+
+
+
 
 // Fill the template for each experience. Editing controls belong to My resume.
 function renderItems(items, isMyResume) {
@@ -198,14 +208,7 @@ function renderItems(items, isMyResume) {
     node.querySelector('.employer').textContent = item.employer;
     node.querySelector('.dates').textContent = `${item.start_year} – ${item.end_year ?? 'Present'}`;
     node.querySelector('.accomplishment').textContent = item.accomplishment;
-    if (item.url) {
-      const url = node.querySelector('.item-url');
-      const link = url.querySelector('a');
-      link.textContent = item.url;
-      // Only web addresses become clickable links.
-      if (/^https?:\/\//i.test(item.url)) link.href = item.url;
-      url.hidden = false;
-    }
+    
     if (item.image) {
       node.querySelector('.experience-media').hidden = false;
       const image = node.querySelector('.experience-image');
@@ -234,8 +237,11 @@ function renderItems(items, isMyResume) {
   resumeItems.replaceChildren(fragment);
 }
 
+
+
+
 // Fetch the selected resume and update its status.
-async function loadItems(view) {
+async function loadItems(view,items,) {
   const { isMyResume, resumeId } = view;
   resumeStatus.textContent = 'Loading experiences…';
   try {
@@ -243,6 +249,38 @@ async function loadItems(view) {
       ? await authorizedFetch('/api/resume-items?mine=1')
       : await fetch(`/api/resume-items?resume=${encodeURIComponent(resumeId)}`);
     const body = await response.json();
+    console.log(body)
+    let categories = new Set(body.items.map(body => body.job_title))
+    console.log(categories)
+    console.log(Array.from(categories))
+    const cats = Array.from(categories)
+    console.log(cats)
+    const fragment = document.createDocumentFragment();
+    for (const item of cats) {
+    const node = bttemplate.content.cloneNode(true);
+    console.log(item)
+    node.querySelector('.get-item').textContent = item;
+    node.querySelector('.get-item').setAttribute('id', item);
+    node.querySelector('.get-item').addEventListener('click',  async (event) =>{
+      
+      const element = event.target
+      console.log(element)
+      console.log(element.id)//this is working
+//the big part where it all might break
+      try{
+ const response = isMyResume
+      ? await authorizedFetch('/api/resume-items?mine=1')
+      : await fetch(`/api/resume-items?resume=${encodeURIComponent(resumeId)} & job_title=${element.id}`);
+    const body2 = await response.json();//this returns all items under a user, not just the ones with this^ element
+    console.log(body2)
+      }catch{
+        
+      }
+    });
+    fragment.append(node);
+  }
+  buttonitems.replaceChildren(fragment);
+
     // A slow response for the previous resume must stay off the current page.
     if (view !== currentView) return false;
     if (!response.ok) throw new Error(body.error || 'Unable to load experiences.');
@@ -277,7 +315,7 @@ async function loadDirectory() {
     directoryList.replaceChildren(...entries);
     directoryStatus.textContent = resumes.length ? '' : 'No public resumes yet.';
   } catch {
-    directoryStatus.textContent = 'Unable to load the resume directory.';
+    
   }
 }
 
@@ -367,15 +405,13 @@ form.addEventListener('submit', async (event) => {
   const view = currentView;
   formStatus.textContent = '';
   const validity = fields.map(validateField);
-  if (validity.includes(false)) {
-    fields[validity.indexOf(false)].focus();
-    return;
-  }
+  
 
   const data = Object.fromEntries(new FormData(form));
   if (!data.end_year) delete data.end_year;
   if (!data.image) delete data.image;
   if (!data.url) delete data.url;
+  //if (!data.category) delete data.category;
   const isEditing = editingId !== null;
   const url = isEditing ? `/api/resume-item?id=${encodeURIComponent(editingId)}` : '/api/resume-item';
   setBusy(true);

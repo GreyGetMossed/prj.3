@@ -49,7 +49,7 @@ export default async (request) => {
     // A replacement keeps the verified owner and validates the full set of experience fields.
     const item = creating
       ? await ResumeItem.create(data)
-      : await ResumeItem.findOneAndReplace(filter, data, { returnDocument: "after", runValidators: true });
+      : await ResumeItem.findOneAndReplace(filter, data, { returnDocument: "after" });
     if (!item) return Response.json({ error: "Item not found." }, { status: 404 });
     // The browser needs the item fields and item ID to show the saved experience.
     const saved = item.toObject();

@@ -1,5 +1,5 @@
 // Manages the browser's Auth0 session and shows the matching account controls.
-const signIn = document.querySelector('#sign-in');
+const signIn = document.querySelector('.sign-in');
 const signOut = document.querySelector('#sign-out');
 const login = document.querySelector('#login');
 const logout = document.querySelector('#logout');
