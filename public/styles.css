@@ -1,8 +1,18 @@
 :root { font-family: system-ui, sans-serif; color: #1d2935; background: #eef2f4; line-height: 1.5; }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body {
+background-image: url(images/AdobeStock_349950986.jpeg);
+   margin: 0; 
+    padding: 0;
+    padding-top: 50px;
+    padding-bottom: 10px;
+background-size:contain;
+background-repeat: repeat;
+background-color: #362312;
+min-height: 100vh;
+max-height: auto;}
 .layout { max-width: 760px; margin: 3rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
-.panel, .resume { min-width: 0; background: white; border: 1px solid #d9e1e5; border-radius: 10px; padding: clamp(1.25rem, 5vw, 2.5rem); box-shadow: 0 4px 16px #1d29350a; }
+.panel, .resume { min-width: 0;  border-radius: 10px; padding: clamp(1.25rem, 5vw, 2.5rem); box-shadow: 0 4px 16px #1d29350a; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2 { line-height: 1.2; margin-bottom: .5rem; }
 .eyebrow { color: #176050; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -15,7 +25,7 @@ input:focus, textarea:focus, button:focus-visible { outline: 3px solid #80c8b6; 
 [aria-invalid="true"] { border-color: #b3261e; }
 .error { color: #a11f18; font-size: .875rem; }
 .years { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-button { background: #176050; color: white; border: 0; border-radius: 5px; padding: .7rem 1.2rem; font-weight: 700; cursor: pointer; }
+button { background: #381b05; color: #edddce; border: 0; border-radius: 5px; padding: .7rem 1.2rem; font-weight: 700; cursor: pointer; }
 button:disabled { opacity: .65; cursor: wait; }
 .form-actions, .item-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 /* Keep the account controls usable on both narrow and wide screens. */
@@ -24,8 +34,8 @@ button:disabled { opacity: .65; cursor: wait; }
 #auth-status, #directory-status { margin: .75rem 0 0; }
 #auth-status:empty, #directory-status:empty, #directory-list:empty { display: none; }
 #directory-list { margin-bottom: 0; padding-left: 1.25rem; overflow-wrap: anywhere; }
-button.secondary { background: white; color: #176050; border: 1px solid #176050; }
-button.text-button { background: none; color: #176050; padding: 0; text-align: left; text-decoration: underline; }
+button.secondary { background: #edddce; color: #381b05; border: 1px solid #381b05; }
+button.text-button { background: none; color: #381b05; padding: 0; text-align: left; text-decoration: underline; }
 .item-actions button { font-size: .8rem; font-weight: 600; padding: .25rem .6rem; }
 @media (hover: hover) and (pointer: fine) {
   .item-actions { opacity: 0; pointer-events: none; }
@@ -33,20 +43,17 @@ button.text-button { background: none; color: #176050; padding: 0; text-align: l
 }
 [hidden] { display: none !important; }
 #form-status { margin: .75rem 0 0; }
-#profile-form { border-bottom: 1px solid #d9e1e5; margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
+#profile-form { border-bottom: 1px solid #d9e1e5; margin: 0 }
 #profile-fields { border: 0; margin: 0; min-width: 0; padding: 0; }
 #display-name-help { color: #52636e; margin-top: .3rem; }
 #profile-status { margin: .75rem 0 0; }
 #profile-status:empty { display: none; }
-.resume-header { border-bottom: 2px solid #176050; margin-bottom: 1.5rem; overflow-wrap: anywhere; }
-.resume-header p:last-child { color: #52636e; }
-.experience { display: flex; align-items: flex-start; gap: 1rem; border-bottom: 1px solid #d9e1e5; padding-bottom: 1rem; margin-bottom: 1rem; }
+.experience { display: flex; align-items: flex-start; gap: 1rem; border-bottom: 10px solid #40230a; padding: 1rem; }
 .experience-media { flex: 0 0 96px; }
 .experience-image { display: block; width: 96px; height: 96px; object-fit: cover; border-radius: 5px; }
 .experience-details { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .experience-heading { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.experience h3, .experience .dates { margin-bottom: .25rem; }
-.dates, .employer { color: #52636e; }
+.experience h3, .experience { margin-bottom: .25rem; }
 .accomplishment { white-space: pre-wrap; overflow-wrap: anywhere; }
 .image-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
 .image-preview { display: block; width: 96px; max-width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin: .75rem 0; border-radius: 5px; }
@@ -73,11 +80,28 @@ button.text-button { background: none; color: #176050; padding: 0; text-align: l
     grid-column-start: 1;
     grid-column-end: 5;
   }
+  .p3{
+    grid-column-start: 1;
+    grid-column-end: 4;
+  }
 }
 @media (max-width: 450px) {
   .years { grid-template-columns: 1fr; gap: 0; }
   .experience-media { flex-basis: 64px; }
   .experience-image, .image-preview { width: 64px; height: 64px; }
+   .account-actions{
+    display: grid;
+    grid-template-columns: 6;
+  }
+  .p1{
+    align-items:end;
+    grid-column-start: 5;
+    grid-column-end: 6;
+  }
+  .p2{
+    grid-column-start: 1;
+    grid-column-end: 5;
+  }
 }
 /* i used secret when removing something broke the website but I didnt want it there lol, is it the most elegant solution? no absolutely not but hey! it works!*/
 .secret{
@@ -85,4 +109,55 @@ button.text-button { background: none; color: #176050; padding: 0; text-align: l
   margin: 0;
   max-height: 0;
   max-width: 0;
+}
+.button-tab{
+  background-color: #d1bc8a;
+  color: #381b05;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-right: 0;
+}
+.button-tab:hover{
+  background-color: #eddfa6;
+  
+}
+.buttonbox
+{
+border-bottom: #d1bc8a solid 25px;
+}
+.resume {
+  border-radius:0;
+  border-style: #40230a solid 10px;
+  background-color: #40230a;
+  color: #edddce;
+}
+#resume-items{
+  background-color: #59493b;
+}
+.leg{
+  width: 10%;
+  height: 15px;
+  background-color: #40230a;
+  margin: 0;
+}
+.leg2{
+  align-self: flex-end;
+  width: 10%;
+  height: 15px;
+  background-color: #40230a;
+  margin: 0;}
+.space{
+  width: 80%;
+  height: 15px;
+  
+}
+.legs{
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+.panel{
+background-image:url(images/paper-texture.jpeg) ;
 }

@@ -16,19 +16,19 @@
       <p class="secret"><button id="browse-resumes" class="text-button" type="button"></button></p>
       <div class="account-actions sign-in"  hidden>
         <div class="panel p2 ">
-        <p>Log in to see your collection</p>
+        <h1>Log in to see your collection</h1>
       </div>
         <div class="panel p1 ">
         <button id="login" type="button">Log in</button></div>
         </div>
       <div class="account-actions" id="sign-out" hidden>
         <div class="panel p2 ">
-        <p>My Collection</p>
+        <h1>My Collection</h1>
       </div>
         <div class="panel p1">
         <div><span id="account-name"></span></div>
         <div>
-        <button id="my-resume" class="secret" type="button">My resume</button>
+        <button id="my-resume" class="secret" type="button">My collection</button>
         <button id="logout" class="secondary" type="button">Log out</button>
         </div>
       </div></div>
@@ -39,40 +39,39 @@
         Follow the <a href="https://github.com/ixd-system-design/MyResume/blob/master/README.md#configure-auth0">Auth0 setup steps in the README</a> to enable login.
       </template>
     </header>
-    <section class="panel" id="editor" aria-label="Resume editor" hidden>
-      <form id="profile-form"  aria-labelledby="profile-heading">
-        <h2 id="profile-heading">Item Category</h2>
+    <section class="panel p3" id="editor" aria-label="Resume editor" hidden>
+      <form id="profile-form" class="secret"  aria-labelledby="profile-heading">
+        
         <fieldset id="profile-fields" disabled>
           <div class="field">
-            <input id="display-name" type="text" maxlength="80" aria-describedby="display-name-help">
-            <small id="display-name-help">The filter category for this item</small>
+            <input class="secret" id="display-name" type="text" maxlength="80" aria-describedby="display-name-help">
+            
           </div>
-          <button id="save-display-name" class="secondary" type="submit">Save display name</button>
+          <button id="save-display-name" class="secret" type="submit"></button>
         </fieldset>
         <p id="profile-status" role="status"></p>
       </form>
-      <h2 id="form-heading">Add an experience</h2>
-      <p>Saved experiences are public. Use fictional details in this demo.</p>
+      <h2 id="form-heading">Add a material or collection item:</h2>
       <form id="resume-form" novalidate>
          <div class="field">
           <label for="job-title">Category</label>
-          <input id="job-title" name="job_title" type="text" required maxlength="100" aria-describedby="job-title-error">
+          <input id="job-title" name="job_title" type="text" placeholder="fabric" required maxlength="100" aria-describedby="job-title-error">
           <span class="error" id="job-title-error"></span>
         </div>
         <div class="field">
           <label for="employer">Location</label>
-          <input id="employer" name="employer" type="text" required maxlength="100" aria-describedby="employer-error">
+          <input id="employer" name="employer" type="text" placeholder="cubbord" required maxlength="100" aria-describedby="employer-error">
           <span class="error" id="employer-error"></span>
         </div>
         <div class="years">
           <div class="field">
             <label for="start-year">Quantity <span class="optional"></span></label>
-            <input id="start-year" name="start_year" type="text" placeholder="5m" step="1" placeholder="2020" aria-describedby="start-year-error">
+            <input id="start-year" name="start_year" type="text" placeholder="5m" step="1" aria-describedby="start-year-error">
             <span class="error" id="start-year-error"></span>
           </div>
           <div class="field">
             <label for="end-year">Colour <span class="optional"></span></label>
-            <input id="end-year" name="end_year" type="text" placeholder="blue" step="1" placeholder="Present" aria-describedby="end-year-error">
+            <input id="end-year" name="end_year" type="text" placeholder="blue" step="1" aria-describedby="end-year-error">
             <span class="error" id="end-year-error"></span>
           </div>
         </div>
@@ -83,7 +82,7 @@
         </div>
         
         <div class="field">
-          <label for="image-file">Item Image <span class="optional">(optional)</span></label>
+          <label for="image-file">Item Image <span class="optional"></span></label>
           <input id="image-file" type="file" accept="image/*" aria-describedby="image-status">
           <input id="image" name="image" type="hidden">
           <div class="image-controls">
@@ -100,15 +99,21 @@
         <p id="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
-    <section>
-      <div id="buttonitems"></div>
-    </section>
-    <section class="resume" id="resume-panel" aria-labelledby="resume-heading" hidden>
-      <header class="resume-header">
-        <h2 id="resume-heading" tabindex="-1">Resume</h2>
-      </header>
-      <div id="resume-status" role="status" aria-live="polite">Loading experiences…</div>
-      <div id="resume-items"></div>
+    
+    <section id="resume-panel" hidden>
+      <div id="buttonitems" class="buttonbox"></div>
+      <div class="resume">
+        <header class="resume-header">
+        <h2 id="resume-heading" tabindex="-1">Collection Items</h2>
+        </header>
+        <div id="resume-status" role="status" aria-live="polite">Loading experiences…</div>
+        <div id="resume-items"></div>
+      
+      
+    </div>
+    <div class="legs">
+      <div class="leg"></div><div class="space"></div><div class="leg2"></div>
+    </div>
     </section>
     
   </main>
@@ -122,6 +127,7 @@
         <div class="experience-heading"><h3 class="job-title"></h3> </div>
       <div class="details">
       <p class="dates"></p>
+      <p class="date2"></p>
       <p class="employer"></p>
        </div>
       <p class="quant"></p>
@@ -134,7 +140,7 @@
     </article>
   </template>
   <template id="button-template">
-      <button class="get-item" id="" type="button">template button</button>
+      <button class="get-item button-tab" id="" type="button">template button</button>
   </template>
 </body>
 </html>

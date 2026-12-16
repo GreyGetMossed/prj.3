@@ -190,24 +190,17 @@ for (const field of fields) {
 
 //this is where all the confusing stuff starts, try ti keave stuff above this alone
 
-
-
-
-
-
-
-
-
 // Fill the template for each experience. Editing controls belong to My resume.
 function renderItems(items, isMyResume) {
   const fragment = document.createDocumentFragment();
   for (const item of items) {
     const node = template.content.cloneNode(true);
     node.querySelector('article').dataset.itemId = item._id;
-    node.querySelector('.job-title').textContent = item.job_title;
-    node.querySelector('.employer').textContent = item.employer;
-    node.querySelector('.dates').textContent = `${item.start_year} – ${item.end_year ?? 'Present'}`;
-    node.querySelector('.accomplishment').textContent = item.accomplishment;
+    node.querySelector('.job-title').textContent = (`category: ${item.job_title}`);
+    node.querySelector('.employer').textContent = (`Location stored: ${item.employer}`);
+    node.querySelector('.dates').textContent = (`Quantity: ${item.start_year}`);
+    node.querySelector('.date2').textContent = (`Colour: ${item.end_year}`);
+    node.querySelector('.accomplishment').textContent = (`Details: ${item.accomplishment}`);
     
     if (item.image) {
       node.querySelector('.experience-media').hidden = false;
@@ -223,8 +216,8 @@ function renderItems(items, isMyResume) {
     if (isMyResume) {
       const editButton = node.querySelector('.edit-item');
       const deleteButton = node.querySelector('.delete-item');
-      editButton.setAttribute('aria-label', `Edit ${item.job_title} at ${item.employer}`);
-      deleteButton.setAttribute('aria-label', `Delete ${item.job_title} at ${item.employer}`);
+      editButton.setAttribute('aria-label', `Edit ${item.job_title}  ${item.end_year}`);
+      deleteButton.setAttribute('aria-label', `Delete ${item.job_title} at ${item.end_year}`);
       editButton.disabled = busy;
       deleteButton.disabled = busy;
       editButton.addEventListener('click', () => editItem(item));
@@ -241,7 +234,7 @@ function renderItems(items, isMyResume) {
 
 
 // Fetch the selected resume and update its status.
-async function loadItems(view,items,) {
+async function loadItems(view) {
   const { isMyResume, resumeId } = view;
   resumeStatus.textContent = 'Loading experiences…';
   try {
@@ -266,13 +259,15 @@ async function loadItems(view,items,) {
       const element = event.target
       console.log(element)
       console.log(element.id)//this is working
-//the big part where it all might break
+      //the big part where it all might break
       try{
- const response = isMyResume
-      ? await authorizedFetch('/api/resume-items?mine=1')
-      : await fetch(`/api/resume-items?resume=${encodeURIComponent(resumeId)} & job_title=${element.id}`);
-    const body2 = await response.json();//this returns all items under a user, not just the ones with this^ element
+  const response = isMyResume
+      ? await authorizedFetch(`/api/resume-items?mine=1&job_title=${element.id}`)
+      : await fetch(`/api/resume-items?resume=${encodeURIComponent(resumeId)}`);
+    const body2= await response.json();//this returns all items under a user, not just the ones with this^ element
     console.log(body2)
+    renderItems(body2.items, isMyResume);
+    //may have to switch this back to body2 if it fucks with the buttons
       }catch{
         
       }

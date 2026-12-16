@@ -14,11 +14,14 @@ export default async (request) => {
   }
 
   const query = new URL(request.url).searchParams;
+  console.log(query)
   const mine = query.get('mine') === '1';
   const directory = query.get('directory') === '1';
   const resumeId = query.get('resume');
-  const cat = new URL(request.url).searchParams.get("job_title");
+  const cat = query.get("job_title");
+
   const filter = (cat)? {job_title: cat}:{}
+
   if (resumeId !== null && !resumeIdPattern.test(resumeId)) {
     return Response.json({ error: 'Invalid resume ID.' }, { status: 400, headers });
   }
@@ -35,8 +38,10 @@ export default async (request) => {
       const resumes = await listPublicResumes();
       return Response.json(resumes, { headers });
     }
+const theFilter = { ownerId: ownerId ?? resumeId , ...filter}
+console.log(theFilter)
 
-    const items = await ResumeItem.find({ ownerId: ownerId ?? resumeId , filter} ).select('-ownerId').lean();
+    const items = await ResumeItem.find(theFilter).select('-ownerId').lean();
     return Response.json(mine ? { items, resumeId: ownerId } : items, { headers });
   } catch (error) {
     console.error('Resume API error:', error.name);
